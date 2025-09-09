@@ -1,0 +1,50 @@
+DEVICE          : cuda                        # device used for training and evaluation (cpu, cuda, cuda0, cuda1, ...)
+SAVE_DIR        : 'E:\SAO\inference'          # output folder name used for saving the model, logs and inference results
+GPUs            : 1
+GPU_IDs         : [0]
+USE_WANDB       : False                       # Whether you want to use wandb
+WANDB_NAME      : 'SAO_base'        # name for the run
+
+MODEL:
+  NAME          : Ours                                     # name of the model you are using
+  BACKBONE      : 1                                     # model variant
+  PRETRAINED    : 'h'     # backbone model's weight 
+  RESUME        : ''                                                # checkpoint file
+
+DATASET:
+  NAME          : WHU_OPT_SAR                                          # dataset name to be trained with (camvid, cityscapes, ade20k)
+  ROOT          : 'F:\DataSet\WHU-OPT-SAR'                            # dataset root path
+  IGNORE_LABEL  : 0
+  MODALS        : ['opt', 'sar']
+
+TRAIN:
+  IMAGE_SIZE    : [256, 256]      # training image size in (h, w) === Fixed in dataloader, following MCubeSNet
+  BATCH_SIZE    : 20               # batch size used to train
+  EPOCHS        : 100             # number of epochs to train
+  EVAL_START    : 0               # evaluation interval during training
+  EVAL_INTERVAL : 1               # evaluation interval during training
+  AMP           : True            # use AMP in training
+  DDP           : false           # use DDP training
+
+LOSS:
+  NAME          : OhemCrossEntropy # loss function name
+  CLS_WEIGHTS   : false            # use class weights in loss calculation
+
+OPTIMIZER:
+  NAME          : adamw           # optimizer name
+  LR            : 0.0001         # initial learning rate used in optimizer
+  WEIGHT_DECAY  : 0.01            # decay rate used in optimizer 
+
+SCHEDULER:
+  NAME          : warmuppolylr    # scheduler name
+  POWER         : 0.9             # scheduler power
+  WARMUP        : 8              # warmup epochs used in scheduler
+  WARMUP_RATIO  : 0.01             # warmup ratio
+  
+
+EVAL:
+  MODEL_PATH    : 'E:\code\python\MMSFormer\output\Ours\CMA_WHU_OPT_SAR_epoch26_56.74.pth'                  # Path to your saved model
+  IMAGE_SIZE    : [256, 256]                            # evaluation image size in (h, w)                       
+  BATCH_SIZE    : 4                                       # batch size
+  VIS_SAVE_DIR  : 'E:\\code\\python\\MMSFormer\\output\\TARGET'              # Where to save visualization
+              

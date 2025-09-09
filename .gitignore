@@ -1,0 +1,18 @@
+# 忽略所有目录下的 Jupyter 检查点
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# 忽略 Python 缓存文件及目录
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py[cod]
+*$py.class
+
+# （可选）忽略其他临时文件
+.DS_Store
+*.swp
+*.swo
+semseg/models/FTransUNet/R50+ViT-B_16.npz

@@ -1,0 +1,50 @@
+DEVICE          : cuda                        # device used for training and evaluation (cpu, cuda, cuda0, cuda1, ...)
+SAVE_DIR        : '/root/MSCANet/output/Porto/MMSFormer'          # output folder name used for saving the model, logs and inference results
+GPUs            : 1
+GPU_IDs         : [0]
+USE_WANDB       : False                       # Whether you want to use wandb
+WANDB_NAME      : 'mdeol1'        # name for the run
+
+MODEL:
+  NAME          : Ours                                     # name of the model you are using
+  BACKBONE      : 1                                     # model variant
+  PRETRAINED    : '/root/weights/mit_b2.pth'     # backbone model's weight 
+  RESUME        : ''                                                # checkpoint file
+
+DATASET:
+  NAME          : Porto                                          # dataset name to be trained with (camvid, cityscapes, ade20k)
+  ROOT          : '/hy-tmp/porto_dataset'                            # dataset root path
+  IGNORE_LABEL  : 0
+  MODALS        : ['m1', 'm2']
+
+TRAIN:
+  IMAGE_SIZE    : [1024, 1024]      # training image size in (h, w) === Fixed in dataloader, following MCubeSNet
+  BATCH_SIZE    : 8               # batch size used to train
+  EPOCHS        : 100             # number of epochs to train
+  EVAL_START    : 0               # evaluation interval during training
+  EVAL_INTERVAL : 1               # evaluation interval during training
+  AMP           : True            # use AMP in training
+  DDP           : false           # use DDP training
+
+LOSS:
+  NAME          : OhemCrossEntropy # loss function name
+  CLS_WEIGHTS   : false            # use class weights in loss calculation
+
+OPTIMIZER:
+  NAME          : adamw           # optimizer name
+  LR            : 0.0001         # initial learning rate used in optimizer
+  WEIGHT_DECAY  : 0.01            # decay rate used in optimizer 
+
+SCHEDULER:
+  NAME          : warmuppolylr    # scheduler name
+  POWER         : 0.9             # scheduler power
+  WARMUP        : 10              # warmup epochs used in scheduler
+  WARMUP_RATIO  : 0.01             # warmup ratio
+  
+
+EVAL:
+  MODEL_PATH    : '/root/MSCANet/output/BJRoad2/RAT/62.55.pth'                  # Path to your saved model
+  IMAGE_SIZE    : [256, 256]                            # evaluation image size in (h, w)                       
+  BATCH_SIZE    : 8                                       # batch size
+  VIS_SAVE_DIR  : ''              # Where to save visualization
+              
